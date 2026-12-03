@@ -8,7 +8,7 @@ import Reports from "./components/Reports";
 import Settings from "./components/Settings";
 
 function App() {
-  const path = window.location.pathname;
+  const path = window.location.pathname.replace(".html", "");
 
   let page = <MainContent />;
 
