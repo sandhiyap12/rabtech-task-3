@@ -1,5 +1,9 @@
 
+import { useState } from "react";
+
 function MainContent() {
+  const [showModal, setShowModal] = useState(false);
+
   return (
     <main id="main-content">
       <section aria-labelledby="dashboard-title">
@@ -68,6 +72,51 @@ function MainContent() {
               <button type="submit">Submit</button>
             </fieldset>
           </form>
+        </section>
+
+        <section aria-labelledby="modal-section-title">
+          <h2 id="modal-section-title">Modal Dialog</h2>
+
+          <button
+            type="button"
+            onClick={() => setShowModal(true)}
+          >
+            Open Modal
+          </button>
+
+          {showModal && (
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="dialog-title"
+              style={{
+                position: "fixed",
+                inset: 0,
+                backgroundColor: "rgba(0,0,0,0.5)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center"
+              }}
+            >
+              <div
+                style={{
+                  backgroundColor: "white",
+                  padding: "30px",
+                  borderRadius: "8px"
+                }}
+              >
+                <h2 id="dialog-title">Welcome</h2>
+                <p>This is an accessible modal dialog.</p>
+
+                <button
+                  type="button"
+                  onClick={() => setShowModal(false)}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+          )}
         </section>
       </section>
     </main>
