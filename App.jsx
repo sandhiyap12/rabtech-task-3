@@ -8,15 +8,17 @@ import Reports from "./components/Reports";
 import Settings from "./components/Settings";
 
 function App() {
-  const path = window.location.pathname.replace(".html", "");
+  const path = window.location.pathname
+    .replace(/\/$/, "")
+    .toLowerCase();
 
   let page = <MainContent />;
 
-  if (path === "/users") {
+  if (path === "/users" || path === "/users.html") {
     page = <Users />;
-  } else if (path === "/reports") {
+  } else if (path === "/reports" || path === "/reports.html") {
     page = <Reports />;
-  } else if (path === "/settings") {
+  } else if (path === "/settings" || path === "/settings.html") {
     page = <Settings />;
   }
 
