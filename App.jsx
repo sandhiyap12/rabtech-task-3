@@ -18,11 +18,11 @@ function App() {
         <Sidebar />
 
         <Routes>
-          <Route path="/" element={<MainContent />} />
-          <Route path="/users" element={<Users />} />
-          <Route path="/reports" element={<Reports />} />
-          <Route path="/settings" element={<Settings />} />
-        </Routes>
+  <Route path="/" element={<MainContent />} />
+  <Route path="/users" element={<Users />} />
+  <Route path="/reports" element={<Reports />} />
+  <Route path="/settings" element={<Settings />} />
+</Routes>
       </div>
 
       <Footer />
