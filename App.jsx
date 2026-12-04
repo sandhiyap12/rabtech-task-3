@@ -1,4 +1,6 @@
 
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import MainContent from "./components/MainContent";
@@ -8,29 +10,23 @@ import Reports from "./components/Reports";
 import Settings from "./components/Settings";
 
 function App() {
-  const path = window.location.pathname
-    .replace(/\/$/, "")
-    .toLowerCase();
-
-  let page = <MainContent />;
-
-  if (path === "/users" || path === "/users.html") {
-    page = <Users />;
-  } else if (path === "/reports" || path === "/reports.html") {
-    page = <Reports />;
-  } else if (path === "/settings" || path === "/settings.html") {
-    page = <Settings />;
-  }
-
   return (
-    <>
+    <BrowserRouter>
       <Header />
+
       <div className="layout">
         <Sidebar />
-        {page}
+
+        <Routes>
+          <Route path="/" element={<MainContent />} />
+          <Route path="/users" element={<Users />} />
+          <Route path="/reports" element={<Reports />} />
+          <Route path="/settings" element={<Settings />} />
+        </Routes>
       </div>
+
       <Footer />
-    </>
+    </BrowserRouter>
   );
 }
 
