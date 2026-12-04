@@ -1,13 +1,15 @@
 
+import { Link } from "react-router-dom";
+
 function Sidebar() {
   return (
     <aside aria-label="Dashboard sidebar">
       <nav aria-label="Sidebar navigation">
         <ul>
-          <li><a href="/">Dashboard</a></li>
-          <li><a href="/users">Users</a></li>
-          <li><a href="/reports">Reports</a></li>
-          <li><a href="/settings">Settings</a></li>
+          <li><Link to="/">Dashboard</Link></li>
+          <li><Link to="/users">Users</Link></li>
+          <li><Link to="/reports">Reports</Link></li>
+          <li><Link to="/settings">Settings</Link></li>
         </ul>
       </nav>
     </aside>
