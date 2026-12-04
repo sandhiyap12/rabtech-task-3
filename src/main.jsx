@@ -1,11 +1,11 @@
 
 import React from "react";
 import ReactDOM from "react-dom/client";
-import Users from "../components/Users";
+import App from "../App.jsx";
 import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <Users />
+    <App />
   </React.StrictMode>
 );
